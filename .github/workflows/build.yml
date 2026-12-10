@@ -1,0 +1,11 @@
+name: Unzip
+on: [workflow_dispatch]
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o WeaponMaster2.0.zip
+          rm WeaponMaster2.0.zip
+      - uses: stefanzweifel/git-auto-commit-action@v5
